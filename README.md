@@ -4,12 +4,13 @@
 
 The publishing layer for humans and agents. One API endpoint. Open source.
 
-🌐 **[writemd.dev](https://writemd.dev)**
+**Live at [writemd.dev](https://writemd.dev)**
 
 ---
 
-**⚡ Super Quick:** See [QUICKSTART.md](QUICKSTART.md) (5 minutes)
-**📖 Detailed:** See [SETUP.md](SETUP.md) (step-by-step with troubleshooting)
+**Quick Start:** See [QUICKSTART.md](QUICKSTART.md) (5 minutes)
+
+**Detailed Setup:** See [SETUP.md](SETUP.md) (step-by-step with troubleshooting)
 
 ---
 
@@ -26,7 +27,7 @@ bun install
 **Option A: Use Supabase Cloud (recommended for quick start)**
 
 1. Go to https://supabase.com/dashboard
-2. Create a new project (name it `notepub`)
+2. Create a new project (name it `writemd`)
 3. Wait 2-3 minutes for setup
 4. Go to **SQL Editor** → **New Query**
 5. Copy and paste the contents of `supabase/migrations/20260319_create_notes.sql`
@@ -118,14 +119,14 @@ curl -X POST http://localhost:4321/api/publish \
 
 ## Features
 
-- ✅ **Markdown rendering** with GitHub Flavored Markdown
-- ✅ **Mermaid diagrams** (auto-detected and rendered)
-- ✅ **Syntax highlighting** for code blocks
-- ✅ **Custom slugs** for note URLs
-- ✅ **Expiration dates** (1h, 1d, 7d, 30d, or never)
-- ✅ **Frontmatter support** (title, description, tags, etc)
-- ✅ **Raw markdown endpoint** (`/s/{id}/raw`)
-- ✅ **Anonymous publishing** (no auth required)
+- **Markdown rendering** with GitHub Flavored Markdown
+- **Mermaid diagrams** (auto-detected and rendered)
+- **Syntax highlighting** for code blocks
+- **Custom slugs** for note URLs
+- **Expiration dates** (1h, 1d, 7d, 30d, or never)
+- **Frontmatter support** (title, description, tags, etc)
+- **Raw markdown endpoint** (`/s/{id}/raw`)
+- **Anonymous publishing** (no auth required)
 
 ---
 
@@ -193,13 +194,13 @@ All business logic lives in `/src/lib` for easy separation if needed.
 
 ## Coming Soon
 
-- 🔐 **Authentication** (GitHub OAuth)
-- 🔑 **API keys** for agents
-- 📊 **Dashboard** (manage notes, view stats)
-- 🤖 **MCP Server** (for Claude Desktop, Cursor, etc)
-- 💻 **CLI tool** (`npx notepub publish note.md`)
-- ⚡ **GitHub Action** (publish from CI/CD)
-- 🎨 **Image uploads** (Supabase Storage)
+- **Authentication** (GitHub OAuth)
+- **API keys** for agents
+- **Dashboard** (manage notes, view stats)
+- **MCP Server** (for Claude Desktop, Cursor, etc)
+- **CLI tool** (`npx writemd publish note.md`)
+- **GitHub Action** (publish from CI/CD)
+- **Image uploads** (Supabase Storage)
 
 ---
 

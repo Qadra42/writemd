@@ -1,17 +1,17 @@
-# Setup Guide - NotePub
+# Setup Guide - WriteMD
 
-Follow these steps to get NotePub running locally.
+Follow these steps to get WriteMD running locally.
 
 ---
 
 ## Step 1: Clone and Install
 
 ```bash
-cd notepub
+cd writemd
 bun install
 ```
 
-✅ Check: You should see dependencies installing
+Check: You should see dependencies installing
 
 ---
 
@@ -22,13 +22,13 @@ bun install
 1. Open https://supabase.com/dashboard
 2. Click **"New Project"**
 3. Fill in:
-   - **Name**: `notepub` (or whatever you want)
+   - **Name**: `writemd` (or whatever you want)
    - **Database Password**: Generate a strong password (save it!)
    - **Region**: Select closest to you (e.g., East US)
 4. Click **"Create new project"**
-5. Wait 2-3 minutes ⏳
+5. Wait 2-3 minutes
 
-✅ Check: You should see "Project is ready" or similar
+Check: You should see "Project is ready" or similar
 
 ---
 
@@ -43,7 +43,7 @@ bun install
 5. Paste it into the Supabase SQL Editor
 6. Click **"Run"** (or press Cmd/Ctrl + Enter)
 
-✅ Check: You should see "Success. No rows returned" at the bottom
+Check: You should see "Success. No rows returned" at the bottom
 
 ### Verify the table was created:
 
@@ -51,7 +51,7 @@ bun install
 2. You should see a table called **"notes"**
 3. Click on it to see the columns: `id`, `title`, `content_md`, etc.
 
-✅ Check: Table exists with all columns
+Check: Table exists with all columns
 
 ---
 
@@ -59,7 +59,7 @@ bun install
 
 ### In Supabase Dashboard:
 
-1. Click ⚙️ **"Project Settings"** (bottom left)
+1. Click **"Project Settings"** (bottom left)
 2. Click **"API"** in the sidebar
 3. You'll see two important values:
 
@@ -95,7 +95,7 @@ PUBLIC_SITE_URL=http://localhost:4321
 - `YOUR_PROJECT.supabase.co` with your actual Project URL
 - `eyJhbG...` with your actual anon public key
 
-✅ Check: `.env` file exists and has real values (not placeholders)
+Check: `.env` file exists and has real values (not placeholders)
 
 ---
 
@@ -105,7 +105,7 @@ PUBLIC_SITE_URL=http://localhost:4321
 bun dev
 ```
 
-✅ Check: You should see:
+Check: You should see:
 ```
 astro  v6.0.6 ready in XXXms
 ┃ Local    http://localhost:4321/
@@ -119,7 +119,7 @@ astro  v6.0.6 ready in XXXms
 
 Open http://localhost:4321 in your browser
 
-✅ Check: You see the NotePub landing page with the curl example
+Check: You see the WriteMD landing page with the curl example
 
 ### Test 2: Try the Web Editor
 
@@ -128,11 +128,11 @@ Open http://localhost:4321 in your browser
    ```markdown
    # My First Note
 
-   Hello from **NotePub**!
+   Hello from **WriteMD**!
    ```
 3. Click **"Publish"**
 
-✅ Check: You get redirected to `/s/XXXXXXXXXX` with your rendered note
+Check: You get redirected to `/s/XXXXXXXXXX` with your rendered note
 
 ### Test 3: Test the API with curl
 
@@ -144,7 +144,7 @@ curl -X POST http://localhost:4321/api/publish \
 This was published via API!"
 ```
 
-✅ Check: You get JSON response with a URL
+Check: You get JSON response with a URL
 
 ### Test 4: Test Mermaid Diagrams
 
@@ -163,7 +163,7 @@ graph LR
 
 Click Publish
 
-✅ Check: The diagram renders as an actual flowchart (not code)
+Check: The diagram renders as an actual flowchart (not code)
 
 ---
 
@@ -199,16 +199,16 @@ Click Publish
 
 Once everything works:
 
-1. ✅ Try publishing different markdown (code blocks, lists, tables)
-2. ✅ Test frontmatter (add `---` YAML at the top)
-3. ✅ Try the `/s/{id}/raw` endpoint to get raw markdown
-4. ✅ Experiment with the API (custom slugs, expiration)
+1. Try publishing different markdown (code blocks, lists, tables)
+2. Test frontmatter (add `---` YAML at the top)
+3. Try the `/s/{id}/raw` endpoint to get raw markdown
+4. Experiment with the API (custom slugs, expiration)
 
 ---
 
-## Success! 🎉
+## Success!
 
-If all tests passed, your NotePub instance is fully working!
+If all tests passed, your WriteMD instance is fully working!
 
 You can now:
 - Publish notes via the web editor

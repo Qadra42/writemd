@@ -111,7 +111,7 @@ export default function Editor({ initialContent = '' }: EditorProps) {
     <div className="h-screen flex flex-col">
       {/* Header */}
       <div className="border-b bg-white px-4 py-3 flex items-center justify-between">
-        <h1 className="text-lg font-semibold">NotePub</h1>
+        <h1 className="text-lg font-semibold">WriteMD</h1>
         <button
           onClick={handlePublish}
           disabled={isPublishing}

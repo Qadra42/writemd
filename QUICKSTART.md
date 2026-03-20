@@ -9,7 +9,7 @@ bun install
 
 ### Create Project
 1. https://supabase.com/dashboard → New Project
-2. Name: `notepub`, pick region, wait 2min
+2. Name: `writemd`, pick region, wait 2min
 
 ### Run Migration
 1. Supabase → **SQL Editor** → New Query
@@ -52,6 +52,6 @@ bun dev
 bun run test:publish
 ```
 
-**Done!** 🎉
+Done!
 
-Full docs → [SETUP.md](SETUP.md)
+Full docs: [SETUP.md](SETUP.md)

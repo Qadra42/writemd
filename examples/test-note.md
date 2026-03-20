@@ -1,14 +1,14 @@
 ---
-title: "NotePub Test Note"
+title: "WriteMD Test Note"
 description: "A test note to verify all features are working"
 tags: ["test", "markdown", "mermaid"]
-author: "NotePub"
+author: "WriteMD"
 mermaid: true
 ---
 
-# NotePub Test Note
+# WriteMD Test Note
 
-This is a comprehensive test note to verify that all NotePub features are working correctly.
+This is a comprehensive test note to verify that all WriteMD features are working correctly.
 
 ## Text Formatting
 
@@ -78,7 +78,7 @@ print(fibonacci(10))
 
 ## Links and Images
 
-[Visit NotePub](https://notepub.dev)
+[Visit WriteMD](https://notepub.dev)
 
 External image example:
 ![Placeholder](https://via.placeholder.com/400x200)
@@ -147,4 +147,4 @@ If you can see all of the above rendered correctly:
 - ✅ Mermaid diagrams render
 - ✅ Frontmatter is parsed
 
-**Your NotePub instance is fully functional!** 🎉
+**Your WriteMD instance is fully functional!** 🎉

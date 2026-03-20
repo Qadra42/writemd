@@ -1,7 +1,7 @@
 #!/usr/bin/env bun
 
 /**
- * Setup verification script for NotePub
+ * Setup verification script for WriteMD
  * Run with: bun scripts/verify-setup.ts
  */
 
@@ -15,24 +15,24 @@ const checks = {
 };
 
 function pass(message: string) {
-  console.log(`✅ ${message}`);
+  console.log(`[PASS] ${message}`);
   checks.passed++;
 }
 
 function fail(message: string) {
-  console.log(`❌ ${message}`);
+  console.log(`[FAIL] ${message}`);
   checks.failed++;
 }
 
 function warn(message: string) {
-  console.log(`warn️  ${message}`);
+  console.log(`[WARN] ${message}`);
   checks.warnings++;
 }
 
-console.log('\n🔍 Verifying NotePub setup...\n');
+console.log('\nVerifying WriteMD setup...\n');
 
 // Check 1: Dependencies
-console.log('📦 Checking dependencies...');
+console.log('Checking dependencies...');
 if (existsSync('node_modules')) {
   pass('node_modules exists');
 } else {
@@ -46,7 +46,7 @@ if (existsSync('bun.lock')) {
 }
 
 // Check 2: Environment variables
-console.log('\n🔐 Checking environment...');
+console.log('\nChecking environment...');
 if (existsSync('.env')) {
   pass('.env file exists');
 
@@ -81,7 +81,7 @@ if (existsSync('.env')) {
 }
 
 // Check 3: Required files
-console.log('\n📁 Checking project structure...');
+console.log('\nChecking project structure...');
 const requiredFiles = [
   'src/lib/supabase.ts',
   'src/lib/store.ts',
@@ -101,7 +101,7 @@ for (const file of requiredFiles) {
 }
 
 // Check 4: Try to load env vars
-console.log('\n🌐 Testing environment variable loading...');
+console.log('\nTesting environment variable loading...');
 try {
   const url = process.env.PUBLIC_SUPABASE_URL;
   const key = process.env.PUBLIC_SUPABASE_ANON_KEY;
@@ -117,21 +117,21 @@ try {
 
 // Summary
 console.log('\n' + '='.repeat(50));
-console.log('📊 Summary:');
-console.log(`   ✅ Passed: ${checks.passed}`);
-console.log(`   ❌ Failed: ${checks.failed}`);
-console.log(`   warn️  Warnings: ${checks.warnings}`);
+console.log('Summary:');
+console.log(`   Passed: ${checks.passed}`);
+console.log(`   Failed: ${checks.failed}`);
+console.log(`   Warnings: ${checks.warnings}`);
 console.log('='.repeat(50));
 
 if (checks.failed === 0 && checks.warnings === 0) {
-  console.log('\n🎉 All checks passed! You\'re ready to run: bun dev\n');
+  console.log('\nAll checks passed! You\'re ready to run: bun dev\n');
   process.exit(0);
 } else if (checks.failed === 0) {
-  console.log('\n✅ No critical issues, but there are warnings.\n');
+  console.log('\nNo critical issues, but there are warnings.\n');
   console.log('You can still try running: bun dev\n');
   process.exit(0);
 } else {
-  console.log('\n❌ There are issues that need to be fixed.\n');
+  console.log('\nThere are issues that need to be fixed.\n');
   console.log('See SETUP.md for detailed instructions.\n');
   process.exit(1);
 }
