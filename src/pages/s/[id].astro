@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getNote } from '../../lib/store';
+import { hasMermaid } from '../../lib/frontmatter';
+import MermaidRenderer from '../../components/MermaidRenderer';
+
+const { id } = Astro.params;
+
+if (!id) {
+  return Astro.redirect('/404');
+}
+
+const note = await getNote(id);
+
+if (!note) {
+  return Astro.redirect('/404');
+}
+
+const pageTitle = `${note.title} - NotePub`;
+const needsMermaid = hasMermaid(note);
+---
+
+<BaseLayout title={pageTitle} description={note.excerpt}>
+  <div class="min-h-screen bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white border-b">
+      <div class="max-w-4xl mx-auto px-4 py-4">
+        <a href="/" class="text-lg font-semibold text-gray-900 hover:text-blue-600">
+          NotePub
+        </a>
+      </div>
+    </header>
+
+    <!-- Content -->
+    <main class="max-w-4xl mx-auto px-4 py-12">
+      <article class="bg-white rounded-lg shadow-sm p-8 md:p-12">
+        <header class="mb-8 border-b pb-6">
+          <h1 class="text-4xl font-bold text-gray-900 mb-4">
+            {note.title}
+          </h1>
+          <div class="flex items-center gap-4 text-sm text-gray-500">
+            <time datetime={note.created_at}>
+              {new Date(note.created_at).toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+              })}
+            </time>
+            <span>•</span>
+            <span>{note.word_count} words</span>
+          </div>
+        </header>
+
+        <div
+          class="prose prose-slate prose-lg max-w-none"
+          set:html={note.content_html}
+        />
+      </article>
+
+      <!-- Footer actions -->
+      <div class="mt-8 flex items-center justify-center gap-4">
+        <a
+          href="/new"
+          class="px-6 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition"
+        >
+          Create Your Own
+        </a>
+        <a
+          href={`/s/${id}/raw`}
+          class="px-6 py-2 border border-gray-300 text-gray-700 rounded-md hover:bg-gray-50 transition"
+        >
+          View Raw Markdown
+        </a>
+      </div>
+    </main>
+
+    <!-- Mermaid renderer (loaded only if needed) -->
+    {needsMermaid && <MermaidRenderer client:idle />}
+  </div>
+</BaseLayout>

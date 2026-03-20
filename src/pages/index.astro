@@ -1,0 +1,110 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout>
+  <div class="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
+    <!-- Hero -->
+    <div class="max-w-6xl mx-auto px-4 py-20">
+      <div class="text-center mb-16">
+        <h1 class="text-6xl font-bold text-gray-900 mb-6">NotePub</h1>
+        <p class="text-2xl text-gray-700 mb-4 font-medium">
+          Markdown in, URL out.
+        </p>
+        <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+          The publishing layer for humans and agents. One API endpoint. Open source.
+        </p>
+      </div>
+
+      <!-- Code Example -->
+      <div class="max-w-3xl mx-auto mb-12">
+        <div class="bg-gray-900 rounded-lg shadow-2xl overflow-hidden">
+          <div class="px-4 py-3 bg-gray-800 border-b border-gray-700 flex items-center gap-2">
+            <div class="w-3 h-3 rounded-full bg-red-500"></div>
+            <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+            <div class="w-3 h-3 rounded-full bg-green-500"></div>
+            <span class="ml-2 text-gray-400 text-sm">terminal</span>
+          </div>
+          <div class="p-6">
+            <pre class="text-green-400 text-sm overflow-x-auto"><code>curl -X POST https://notepub.dev/api/publish \
+  -H "Content-Type: text/markdown" \
+  -d "# My First Note
+
+Published via API!"</code></pre>
+            <div class="mt-4 text-blue-300 text-sm">
+              <code>→ {"https://notepub.dev/s/abc123xyz0"}</code>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA Buttons -->
+      <div class="flex items-center justify-center gap-4 mb-20">
+        <a
+          href="/new"
+          class="px-8 py-4 bg-blue-600 text-white text-lg font-semibold rounded-lg hover:bg-blue-700 transition shadow-lg"
+        >
+          Start Writing
+        </a>
+        <a
+          href="https://github.com/yourusername/notepub"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-8 py-4 bg-white text-gray-900 text-lg font-semibold rounded-lg hover:bg-gray-50 transition shadow-lg border border-gray-300"
+        >
+          View on GitHub
+        </a>
+      </div>
+
+      <!-- Features -->
+      <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+        <div class="bg-white rounded-lg p-6 shadow-md">
+          <div class="text-2xl mb-3">🤖</div>
+          <h3 class="text-lg font-semibold text-gray-900 mb-2">Agent-Friendly</h3>
+          <p class="text-gray-600 text-sm">
+            One API endpoint. No SDK required. Perfect for AI agents, CLI tools, and automation.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-lg p-6 shadow-md">
+          <div class="text-2xl mb-3">✨</div>
+          <h3 class="text-lg font-semibold text-gray-900 mb-2">Beautiful Output</h3>
+          <p class="text-gray-600 text-sm">
+            Clean typography, syntax highlighting, Mermaid diagrams. Zero JavaScript by default.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-lg p-6 shadow-md">
+          <div class="text-2xl mb-3">🔓</div>
+          <h3 class="text-lg font-semibold text-gray-900 mb-2">Open Source</h3>
+          <p class="text-gray-600 text-sm">
+            MIT license. Self-hostable. No vendor lock-in. Run your own instance.
+          </p>
+        </div>
+      </div>
+
+      <!-- Example Use Cases -->
+      <div class="mt-16 max-w-3xl mx-auto">
+        <h2 class="text-2xl font-bold text-gray-900 mb-6 text-center">Use Cases</h2>
+        <div class="bg-white rounded-lg p-6 shadow-md space-y-4 text-sm">
+          <div class="flex items-start gap-3">
+            <span class="text-blue-600 font-mono">→</span>
+            <p class="text-gray-700">AI agents publishing research reports, analysis, and generated documentation</p>
+          </div>
+          <div class="flex items-start gap-3">
+            <span class="text-blue-600 font-mono">→</span>
+            <p class="text-gray-700">CLI tools sharing logs, build outputs, and debug information</p>
+          </div>
+          <div class="flex items-start gap-3">
+            <span class="text-blue-600 font-mono">→</span>
+            <p class="text-gray-700">GitHub Actions publishing CI/CD reports and deployment summaries</p>
+          </div>
+          <div class="flex items-start gap-3">
+            <span class="text-blue-600 font-mono">→</span>
+            <p class="text-gray-700">Developers sharing quick notes, code snippets, and documentation</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
